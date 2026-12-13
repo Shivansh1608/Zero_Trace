@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ZERO TRACE // ZERO_OS v1.0
 
 An original cyberpunk hacking simulator built as an interactive darknet operating system (**ZERO_OS**). Take contracts from **GHOST**, breach **NEXARA Dynamics** corporate subnets, decode encrypted files, manage your global Trace meter, upgrade your cyberdeck, and uncover the truth behind **Project LAZARUS**.
@@ -66,3 +67,6 @@ src/
 ## Deploying to Vercel
 
 This repository includes `vercel.json` preconfigured for Vite (`npm run build` -> `dist/`). Import the project into Vercel and deploy with zero extra configuration.
+=======
+# Zero_Trace
+>>>>>>> 42c157300f758a7745495218fa4d4af7c6c180d5
