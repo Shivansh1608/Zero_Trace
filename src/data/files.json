@@ -1,0 +1,126 @@
+[
+  {
+    "id": "file-kestrel-manifest",
+    "filename": "freight_manifest_04.txt",
+    "sizeKb": 14,
+    "encrypted": false,
+    "content": "KESTREL LOGISTICS // DISPATCH #04\nCARGO: 18 CRYO-CONTAINERS\nORIGIN: NEXARA SUB-LAB B\nDESTINATION: RESTRICTED DOCK 7\nNOTE: DO NOT SCAN CONTENTS AT CUSTOMS.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-kestrel-roster",
+    "filename": "shift_schedule.log",
+    "sizeKb": 6,
+    "encrypted": false,
+    "content": "NIGHT SHIFT SUPERVISOR: M. VANCE\nGATE CODE ROTATION: WEEKLY\nSTATUS: NORMAL",
+    "isStoryLore": false
+  },
+  {
+    "id": "file-vortex-routing",
+    "filename": "relay_routing_table.cfg",
+    "sizeKb": 18,
+    "encrypted": false,
+    "content": "TUNNEL_01 -> 10.72.4.18 (NEXARA_ANNEX)\nTUNNEL_02 -> 10.72.9.90 (HELIX_COLD_DOCK)\nFLAG: PRIORITY_DARK_ROUTE=TRUE",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-helios-cargo",
+    "filename": "cryo_biometrics.enc",
+    "sizeKb": 42,
+    "encrypted": true,
+    "cipherType": "caesar",
+    "cipherShift": 3,
+    "encryptedContent": "SURMHFW ODCDUXV FRQVLJQPHQW VHYHQ: QHXUDO FRSUHVVLQJ XQLWV DFFHSWHG.",
+    "content": "PROJECT LAZARUS CONSIGNMENT SEVEN: NEURAL COPRESSING UNITS ACCEPTED.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-proxy-keys",
+    "filename": "nexara_annex_route.key",
+    "sizeKb": 24,
+    "encrypted": false,
+    "content": "ANNEX ENTRY TOKEN: NX-7741-BLACKGLASS\nDIRECTIVE: ISOLATE SUB-GRID 7 FROM EXTERNAL AUDITORS.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-blackglass-memo",
+    "filename": "blackglass_memo.enc",
+    "sizeKb": 58,
+    "encrypted": true,
+    "cipherType": "caesar",
+    "cipherShift": 5,
+    "encryptedContent": "QFEBWNX UWTJHY QFEBWNX: ST STSHFWXTS XTQY ZSNYX FYYFHMJI YT HZXYTRJW NRUQFGYX.",
+    "content": "LAZARUS PROJECT LAZARUS: NO NONCOMPLIANCE LIST UNITS ATTACHED TO CUSTOMER IMPLANTS.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-clinical-trials",
+    "filename": "subject_ledger_09.dat",
+    "sizeKb": 96,
+    "encrypted": false,
+    "content": "TRIAL COHORT #09 // CONFIDENTIAL\nSUBJECTS 01-14: CORTICAL SYNC COMPLETE.\nMEMORY OVERWRITE LATENCY: 12ms.\nTHREE ENGINEERS REQUESTED TRANSFER — TRANSFERRED TO BLACKGLASS ISOLATION.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-camera-grid",
+    "filename": "watchtower_blindspot.map",
+    "sizeKb": 31,
+    "encrypted": false,
+    "content": "SECTOR 4 CAMERA LOOP WINDOW: 02:14 - 02:19 UTC\nVAULT ELEVATOR AUTH: LINKED TO DEEP COLD STORAGE.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-lazarus-dossier",
+    "filename": "lazarus_blueprint.enc",
+    "sizeKb": 128,
+    "encrypted": true,
+    "cipherType": "caesar",
+    "cipherShift": 7,
+    "encryptedContent": "WYVQLJA SHGHYBZ: THZZ ULBYHS VCLYDYPA PUKHJLK IYHUJOLK MYVT ULHYH PTWSHUAZ.",
+    "content": "PROJECT LAZARUS: MASS NEURAL OVERWRITE INDEXED BRANCHED FROM NEXARA IMPLANTS.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-orbital-uplink",
+    "filename": "uplink_telemetry.log",
+    "sizeKb": 64,
+    "encrypted": false,
+    "content": "ORBITAL RELAY SAT-04 // SIGNAL LOCKED\nBROADCAST SCHEDULE: T-MINUS 48 HOURS\nPAYLOAD: LAZARUS FIRMWARE PUSH 9.0",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-exec-vault",
+    "filename": "board_directive_alpha.enc",
+    "sizeKb": 88,
+    "encrypted": true,
+    "cipherType": "caesar",
+    "cipherShift": 4,
+    "encryptedContent": "FYIGYXMZI PMWX: EPPSAEFPI FPEGOPEW XSXEP JSV EXPMOXIH WYGFIWXW.",
+    "content": "EXECUTIVE LIST: ALLOWABLE BLACKOUT TOTAL FOR FLAGGED SUBJECTS.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-lazarus-core",
+    "filename": "lazarus_root_registry.db",
+    "sizeKb": 256,
+    "encrypted": false,
+    "content": "ROOT REGISTRY // PROJECT LAZARUS\nTOTAL ACTIVE IMPLANT NODES: 4,210,000\nOVERRIDE MASTER KEY: LZ-9901-OMEGA\nWARNING: BROADCAST IMMINENT UNLESS ROOT KEYS ARE LEAKED OR RECLAIMED.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-sunlight-evidence",
+    "filename": "public_leak_bundle.tar",
+    "sizeKb": 312,
+    "encrypted": false,
+    "content": "VERIFIED WHISTLEBLOWER ARCHIVE READY FOR GLOBAL SYNDICATION.\nINCLUDES: CLINICAL LEDGERS, EXECUTIVE DIRECTIVES, FIRMWARE SIGNATURES.",
+    "isStoryLore": true
+  },
+  {
+    "id": "file-eclipse-key",
+    "filename": "sovereign_override.key",
+    "sizeKb": 12,
+    "encrypted": false,
+    "content": "SHADOW ROOT CERTIFICATE GENERATED.\nNEXARA BOARD TOKENS REVOKED. LAZARUS RELAY TRANSFERRED TO OPERATOR.",
+    "isStoryLore": true
+  }
+]

@@ -1,0 +1,611 @@
+[
+  {
+    "id": "m01-kestrel",
+    "chapter": 1,
+    "title": "Signal in the Noise",
+    "client": "GHOST",
+    "difficulty": "TRIVIAL",
+    "riskRating": 1,
+    "briefing": "Kestrel Logistics moved unmarked cargo out of a NEXARA sub-lab last night. Scan their relay, crack Manifest_Server, and pull freight_manifest_04.txt.",
+    "networkId": "net-kestrel",
+    "timeLimitSeconds": null,
+    "requiredLevel": 1,
+    "requiredToolIds": [],
+    "prerequisites": [],
+    "objectives": [
+      {
+        "id": "m01-obj-1",
+        "description": "Scan the Kestrel network subnet",
+        "type": "SCAN_SUBNET",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m01-obj-2",
+        "description": "Compromise Manifest_Server (10.12.1.50)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "k-srv",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m01-obj-3",
+        "description": "Download freight_manifest_04.txt",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-kestrel-manifest",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 350,
+      "xp": 140
+    },
+    "storyTriggerOnComplete": "story-ch1-m01"
+  },
+  {
+    "id": "m02-vortex",
+    "chapter": 1,
+    "title": "Ghost in the Relay",
+    "client": "GHOST",
+    "difficulty": "LOW",
+    "riskRating": 2,
+    "briefing": "Find where those shipments routed. Infiltrate Vortex Transit Relay, grab relay_routing_table.cfg from Tunnel_Table_DB, and scrub your audit logs before disconnecting.",
+    "networkId": "net-vortex",
+    "timeLimitSeconds": 300,
+    "requiredLevel": 1,
+    "requiredToolIds": ["tool-log-cleaner"],
+    "prerequisites": ["m01-kestrel"],
+    "objectives": [
+      {
+        "id": "m02-obj-1",
+        "description": "Compromise Tunnel_Table_DB (10.18.2.88)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "v-db",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m02-obj-2",
+        "description": "Download relay_routing_table.cfg",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-vortex-routing",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m02-obj-3",
+        "description": "Run cleanlogs on Tunnel_Table_DB",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "v-db",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 450,
+      "xp": 170
+    }
+  },
+  {
+    "id": "m03-helios",
+    "chapter": 1,
+    "title": "Cold Manifest",
+    "client": "SYNDICATE BROKER",
+    "difficulty": "LOW",
+    "riskRating": 3,
+    "briefing": "Helios Bio-Freight stores encrypted manifests on Cryo_Biometrics_DB. Bypass their firewall, download cryo_biometrics.enc, decrypt it, and wipe the logs.",
+    "networkId": "net-helios",
+    "timeLimitSeconds": 300,
+    "requiredLevel": 1,
+    "requiredToolIds": ["tool-log-cleaner"],
+    "prerequisites": ["m02-vortex"],
+    "objectives": [
+      {
+        "id": "m03-obj-1",
+        "description": "Compromise Cryo_Biometrics_DB (10.25.4.99)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "h-db",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m03-obj-2",
+        "description": "Download cryo_biometrics.enc",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-helios-cargo",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m03-obj-3",
+        "description": "Decrypt cryo_biometrics.enc",
+        "type": "DECRYPT_FILE",
+        "targetFileId": "file-helios-cargo",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m03-obj-4",
+        "description": "Clean logs on Cryo_Biometrics_DB",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "h-db",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 580,
+      "xp": 210
+    }
+  },
+  {
+    "id": "m04-proxy",
+    "chapter": 1,
+    "title": "Perimeter Breach",
+    "client": "GHOST",
+    "difficulty": "MEDIUM",
+    "riskRating": 4,
+    "briefing": "Time to step inside NEXARA's outer fence. Breach NEXARA Regional Proxy, steal nexara_annex_route.key from Annex_Key_Server, and leave zero trace.",
+    "networkId": "net-nexara-proxy",
+    "timeLimitSeconds": 280,
+    "requiredLevel": 2,
+    "requiredToolIds": ["tool-log-cleaner"],
+    "prerequisites": ["m03-helios"],
+    "objectives": [
+      {
+        "id": "m04-obj-1",
+        "description": "Compromise Annex_Key_Server (10.72.4.18)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "np-srv",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m04-obj-2",
+        "description": "Download nexara_annex_route.key",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-proxy-keys",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m04-obj-3",
+        "description": "Clean logs on Annex_Key_Server",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "np-srv",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 750,
+      "xp": 260
+    },
+    "storyTriggerOnComplete": "story-ch2-open"
+  },
+  {
+    "id": "m05-blackglass",
+    "chapter": 2,
+    "title": "Blackglass Wing",
+    "client": "GHOST",
+    "difficulty": "MEDIUM",
+    "riskRating": 5,
+    "briefing": "NEXARA's R&D Annex runs tier-4 ICE. Upgrade to Scanner/Cracker/Bypass v2 in Deck Shop, breach Blackglass_File_Vault, and decrypt blackglass_memo.enc.",
+    "networkId": "net-blackglass",
+    "timeLimitSeconds": 270,
+    "requiredLevel": 2,
+    "requiredToolIds": ["tool-scanner-v2", "tool-cracker-v2", "tool-bypass-v2"],
+    "prerequisites": ["m04-proxy"],
+    "objectives": [
+      {
+        "id": "m05-obj-1",
+        "description": "Compromise Blackglass_File_Vault (10.80.1.90)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "bg-srv",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m05-obj-2",
+        "description": "Download blackglass_memo.enc",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-blackglass-memo",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m05-obj-3",
+        "description": "Decrypt blackglass_memo.enc",
+        "type": "DECRYPT_FILE",
+        "targetFileId": "file-blackglass-memo",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m05-obj-4",
+        "description": "Clean logs on Blackglass_File_Vault",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "bg-srv",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 880,
+      "xp": 310
+    }
+  },
+  {
+    "id": "m06-clinical",
+    "chapter": 2,
+    "title": "Neural Ledger",
+    "client": "GHOST",
+    "difficulty": "MEDIUM",
+    "riskRating": 6,
+    "briefing": "The missing whistleblowers were tied to Trial Cohort #09. Extract subject_ledger_09.dat from NEXARA Clinical Archive.",
+    "networkId": "net-clinical",
+    "timeLimitSeconds": 260,
+    "requiredLevel": 3,
+    "requiredToolIds": ["tool-scanner-v2", "tool-cracker-v2", "tool-bypass-v2"],
+    "prerequisites": ["m05-blackglass"],
+    "objectives": [
+      {
+        "id": "m06-obj-1",
+        "description": "Compromise Subject_Ledger_DB (10.82.5.77)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "cl-db",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m06-obj-2",
+        "description": "Download subject_ledger_09.dat",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-clinical-trials",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m06-obj-3",
+        "description": "Clean logs on Subject_Ledger_DB",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "cl-db",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 960,
+      "xp": 350
+    }
+  },
+  {
+    "id": "m07-watchtower",
+    "chapter": 2,
+    "title": "Watchtower Blindspot",
+    "client": "ZERO_SYNDICATE",
+    "difficulty": "HIGH",
+    "riskRating": 6,
+    "briefing": "Before hitting Sub-Grid 7, we need their internal camera blindspot schedule. Breach Blindspot_Controller and exfiltrate watchtower_blindspot.map.",
+    "networkId": "net-watchtower",
+    "timeLimitSeconds": 250,
+    "requiredLevel": 3,
+    "requiredToolIds": ["tool-scanner-v2", "tool-cracker-v2", "tool-bypass-v2"],
+    "prerequisites": ["m06-clinical"],
+    "objectives": [
+      {
+        "id": "m07-obj-1",
+        "description": "Compromise Blindspot_Controller (10.85.3.66)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "wt-srv",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m07-obj-2",
+        "description": "Download watchtower_blindspot.map",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-camera-grid",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m07-obj-3",
+        "description": "Clean logs on Blindspot_Controller",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "wt-srv",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 1150,
+      "xp": 400
+    }
+  },
+  {
+    "id": "m08-coldstorage",
+    "chapter": 2,
+    "title": "Project LAZARUS Vault",
+    "client": "GHOST",
+    "difficulty": "HIGH",
+    "riskRating": 7,
+    "briefing": "We found Sub-Grid 7. Break into Lazarus_Blueprint_DB, pull lazarus_blueprint.enc, decrypt the payload, and learn what NEXARA built.",
+    "networkId": "net-coldstorage",
+    "timeLimitSeconds": 240,
+    "requiredLevel": 3,
+    "requiredToolIds": ["tool-scanner-v2", "tool-cracker-v2", "tool-bypass-v2"],
+    "prerequisites": ["m07-watchtower"],
+    "objectives": [
+      {
+        "id": "m08-obj-1",
+        "description": "Compromise Lazarus_Blueprint_DB (10.90.7.100)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "cs-db",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m08-obj-2",
+        "description": "Download lazarus_blueprint.enc",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-lazarus-dossier",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m08-obj-3",
+        "description": "Decrypt lazarus_blueprint.enc",
+        "type": "DECRYPT_FILE",
+        "targetFileId": "file-lazarus-dossier",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m08-obj-4",
+        "description": "Clean logs on Lazarus_Blueprint_DB",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "cs-db",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 1500,
+      "xp": 460
+    },
+    "storyTriggerOnComplete": "story-ch3-open"
+  },
+  {
+    "id": "m09-orbital",
+    "chapter": 3,
+    "title": "Sever the Tether",
+    "client": "GHOST",
+    "difficulty": "HIGH",
+    "riskRating": 8,
+    "briefing": "NEXARA plans to beam the LAZARUS firmware via SAT-04 in 48 hours. Equip v3 Apex tools, breach Sat04_Broadcast_Srv, and pull uplink_telemetry.log.",
+    "networkId": "net-orbital",
+    "timeLimitSeconds": 240,
+    "requiredLevel": 4,
+    "requiredToolIds": ["tool-scanner-v3", "tool-cracker-v3", "tool-bypass-v3"],
+    "prerequisites": ["m08-coldstorage"],
+    "objectives": [
+      {
+        "id": "m09-obj-1",
+        "description": "Compromise Sat04_Broadcast_Srv (10.94.8.40)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "ob-srv",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m09-obj-2",
+        "description": "Download uplink_telemetry.log",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-orbital-uplink",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m09-obj-3",
+        "description": "Clean logs on Sat04_Broadcast_Srv",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "ob-srv",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 1700,
+      "xp": 520
+    }
+  },
+  {
+    "id": "m10-csuite",
+    "chapter": 3,
+    "title": "Executive Directive",
+    "client": "GHOST",
+    "difficulty": "CRITICAL",
+    "riskRating": 9,
+    "briefing": "Only NEXARA's Board holds the mainframe cipher keys. Breach Board_Directive_DB, download and decrypt board_directive_alpha.enc.",
+    "networkId": "net-csuite",
+    "timeLimitSeconds": 230,
+    "requiredLevel": 4,
+    "requiredToolIds": ["tool-scanner-v3", "tool-cracker-v3", "tool-bypass-v3"],
+    "prerequisites": ["m09-orbital"],
+    "objectives": [
+      {
+        "id": "m10-obj-1",
+        "description": "Compromise Board_Directive_DB (10.96.9.99)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "cs2-db",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m10-obj-2",
+        "description": "Download board_directive_alpha.enc",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-exec-vault",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m10-obj-3",
+        "description": "Decrypt board_directive_alpha.enc",
+        "type": "DECRYPT_FILE",
+        "targetFileId": "file-exec-vault",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m10-obj-4",
+        "description": "Clean logs on Board_Directive_DB",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "cs2-db",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 2000,
+      "xp": 600
+    }
+  },
+  {
+    "id": "m11-lazarus-core",
+    "chapter": 3,
+    "title": "The Lazarus Core",
+    "client": "GHOST",
+    "difficulty": "CRITICAL",
+    "riskRating": 10,
+    "briefing": "Final assault before the choice. Infiltrate NEXARA Mainframe Alpha, compromise Lazarus_Root_Core, and inspect lazarus_root_registry.db.",
+    "networkId": "net-mainframe",
+    "timeLimitSeconds": 240,
+    "requiredLevel": 5,
+    "requiredToolIds": ["tool-scanner-v3", "tool-cracker-v3", "tool-bypass-v3"],
+    "prerequisites": ["m10-csuite"],
+    "objectives": [
+      {
+        "id": "m11-obj-1",
+        "description": "Compromise Lazarus_Root_Core (10.99.9.250)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "mf-db",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m11-obj-2",
+        "description": "Download lazarus_root_registry.db",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-lazarus-core",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m11-obj-3",
+        "description": "Clean logs on Lazarus_Root_Core",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "mf-db",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 2500,
+      "xp": 750
+    },
+    "storyTriggerOnComplete": "story-ch3-choice"
+  },
+  {
+    "id": "m12a-sunlight",
+    "chapter": 3,
+    "title": "Protocol: SUNLIGHT (Ending A)",
+    "client": "GHOST",
+    "difficulty": "CRITICAL",
+    "riskRating": 10,
+    "briefing": "WHISTLEBLOWER PATH: Re-enter Mainframe Alpha, pull public_leak_bundle.tar, and expose Project LAZARUS to every news wire on Earth. NEXARA falls tonight.",
+    "networkId": "net-mainframe",
+    "timeLimitSeconds": 220,
+    "requiredLevel": 5,
+    "requiredToolIds": ["tool-scanner-v3", "tool-cracker-v3", "tool-bypass-v3"],
+    "prerequisites": ["m11-lazarus-core"],
+    "objectives": [
+      {
+        "id": "m12a-obj-1",
+        "description": "Compromise Lazarus_Root_Core (10.99.9.250)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "mf-db",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m12a-obj-2",
+        "description": "Download public_leak_bundle.tar",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-sunlight-evidence",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m12a-obj-3",
+        "description": "Clean logs on Lazarus_Root_Core",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "mf-db",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 5000,
+      "xp": 1200
+    },
+    "endingId": "SUNLIGHT"
+  },
+  {
+    "id": "m12b-eclipse",
+    "chapter": 3,
+    "title": "Protocol: ECLIPSE (Ending B)",
+    "client": "SHADOW SYNDICATE",
+    "difficulty": "CRITICAL",
+    "riskRating": 10,
+    "briefing": "SOVEREIGN PATH: Take the root keys for yourself. Breach Lazarus_Root_Core, pull sovereign_override.key, and claim silent control over the grid.",
+    "networkId": "net-mainframe",
+    "timeLimitSeconds": 220,
+    "requiredLevel": 5,
+    "requiredToolIds": ["tool-scanner-v3", "tool-cracker-v3", "tool-bypass-v3"],
+    "prerequisites": ["m11-lazarus-core"],
+    "objectives": [
+      {
+        "id": "m12b-obj-1",
+        "description": "Compromise Lazarus_Root_Core (10.99.9.250)",
+        "type": "COMPROMISE_NODE",
+        "targetNodeId": "mf-db",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m12b-obj-2",
+        "description": "Download sovereign_override.key",
+        "type": "DOWNLOAD_FILE",
+        "targetFileId": "file-eclipse-key",
+        "required": true,
+        "completed": false
+      },
+      {
+        "id": "m12b-obj-3",
+        "description": "Clean logs on Lazarus_Root_Core",
+        "type": "CLEAN_LOGS",
+        "targetNodeId": "mf-db",
+        "required": true,
+        "completed": false
+      }
+    ],
+    "rewards": {
+      "credits": 10000,
+      "xp": 1200
+    },
+    "endingId": "ECLIPSE"
+  }
+]

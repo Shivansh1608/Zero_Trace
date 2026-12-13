@@ -1,0 +1,100 @@
+[
+  {
+    "id": "story-sys-welcome",
+    "chapter": 1,
+    "sender": "ZERO_OS KERNEL",
+    "senderTag": "SYSTEM",
+    "subject": "Workstation Initialized // Spoof Tunnel Active",
+    "body": "ZERO_OS v1.0 booted in air-gapped darknet mode.\n\nOutbound traffic is routed through a single-hop relay (10.44.8.19). Open [CONTRACTS] to accept contracts, then use [TERMINAL] + [NETMAP] to scan, breach, download, and scrub logs.\n\nTip: Visit [DECK SHOP] early to pick up TraceScrub v1 (Log Cleaner) before taking timed contracts.",
+    "isBroadcast": false,
+    "tags": ["SYSTEM", "BOOT"],
+    "triggerCondition": "ON_FIRST_LOGIN"
+  },
+  {
+    "id": "story-ghost-01",
+    "chapter": 1,
+    "sender": "GHOST",
+    "senderTag": "ENCRYPTED",
+    "subject": "RE: Project LAZARUS // Read Before They Find You",
+    "body": "You're finally online. Good.\n\nForget what you heard about the quiet corporate audit at NEXARA Dynamics. Last week, three whistleblowers in their bio-cybernetics division vanished from every public registry overnight.\n\nBefore my relay burned, I pulled one fragment out of their cold storage: a codename — PROJECT LAZARUS.\n\nI've posted our first lead on your Mission Board ('Signal in the Noise'). Take it, pull the Kestrel freight manifest, and let's see what NEXARA is hiding.\n\n— GHOST",
+    "isBroadcast": true,
+    "broadcastLines": [
+      "INCOMING ENCRYPTED BROADCAST // ORIGIN: UNKNOWN RELAY",
+      "HANDSHAKE VERIFIED: KEYPRINT [GHOST-0x9F4A]",
+      "\"You're awake. Good. Listen carefully — we don't have much time.\"",
+      "\"NEXARA Dynamics is burying something inside Sub-Grid 7: Project LAZARUS.\"",
+      "\"I posted your first contract on the Mission Board. Check Mailbox, then open Terminal & NetMap.\""
+    ],
+    "tags": ["STORY", "GHOST", "PRIORITY"],
+    "triggerCondition": "ON_FIRST_LOGIN"
+  },
+  {
+    "id": "story-ch1-m01",
+    "chapter": 1,
+    "sender": "GHOST",
+    "senderTag": "ENCRYPTED",
+    "subject": "Kestrel Manifest Confirmed — Pick Up a Log Cleaner",
+    "body": "Good work on Kestrel. 18 cryo-containers straight from NEXARA Sub-Lab B.\n\nBefore you touch Vortex Relay, open [DECK SHOP] and install TraceScrub v1 (Log Cleaner) for ₵150. Once you're inside active subnets, leaving logs behind will burn your tunnel fast.\n\n— GHOST",
+    "isBroadcast": false,
+    "tags": ["CHAPTER 1", "GHOST"],
+    "triggerCondition": "ON_MISSION_COMPLETE",
+    "triggerRefId": "m01-kestrel"
+  },
+  {
+    "id": "story-ch2-open",
+    "chapter": 2,
+    "sender": "GHOST",
+    "senderTag": "ENCRYPTED",
+    "subject": "CHAPTER 2 // Welcome to Blackglass",
+    "body": "You cracked NEXARA's perimeter. Now the real firewall begins.\n\nTheir R&D Annex ('Blackglass') runs tier-4+ security. Upgrade your cyberdeck hardware and pick up Scanner v2, Cracker v2, and Firewall Bypass v2 from [DECK SHOP] before deploying.\n\nLet's find out what Project LAZARUS actually does to human implants.\n\n— GHOST",
+    "isBroadcast": true,
+    "broadcastLines": [
+      "ENCRYPTED RELAY // CHAPTER 2: BLACKGLASS",
+      "KEYPRINT VERIFIED: [GHOST-0x9F4A]",
+      "\"We're past the outer perimeter. Ahead lies NEXARA's Blackglass R&D division.\"",
+      "\"Upgrade to Tier-2 tools in Deck Shop — v1 modules won't pierce tier-4 ICE.\"",
+      "\"Stay quiet. Every failed crack spikes their trace hunters.\""
+    ],
+    "tags": ["CHAPTER 2", "GHOST", "PRIORITY"],
+    "triggerCondition": "ON_MISSION_COMPLETE",
+    "triggerRefId": "m04-proxy"
+  },
+  {
+    "id": "story-ch3-open",
+    "chapter": 3,
+    "sender": "GHOST",
+    "senderTag": "ENCRYPTED",
+    "subject": "CHAPTER 3 // The Lazarus Protocol Revealed",
+    "body": "I just finished reading the decrypted Sub-Grid 7 dossier.\n\nProject LAZARUS isn't a medical patch — it's a mass neural-overwrite firmware payload embedded inside 4.2 million commercial NEXARA cybernetic implants. In 48 hours, SAT-04 beams the activation signal.\n\nGear up with Tier-3 Apex tools. We're severing their orbital uplink and going straight for Mainframe Alpha.\n\n— GHOST",
+    "isBroadcast": true,
+    "broadcastLines": [
+      "URGENT BROADCAST // CHAPTER 3: LAZARUS PROTOCOL",
+      "CIPHER DECRYPTED: [SUB-GRID 7 DOSSIER]",
+      "\"Four million civilian implants. One orbital firmware push. Total behavioral overwrite.\"",
+      "\"We have 48 hours to hit NEXARA Mainframe Alpha. Upgrade to v3 Apex tools.\"",
+      "\"This ends one way or another.\""
+    ],
+    "tags": ["CHAPTER 3", "LAZARUS", "PRIORITY"],
+    "triggerCondition": "ON_MISSION_COMPLETE",
+    "triggerRefId": "m08-coldstorage"
+  },
+  {
+    "id": "story-ch3-choice",
+    "chapter": 3,
+    "sender": "GHOST",
+    "senderTag": "ENCRYPTED",
+    "subject": "FINAL DECISION // SUNLIGHT or ECLIPSE",
+    "body": "We have the root registry inside Mainframe Alpha. Now two paths sit on your Mission Board:\n\n1) PROTOCOL: SUNLIGHT — Exfiltrate the public leak bundle and burn NEXARA to the ground in daylight. Millions walk free, and you stay a ghost.\n\n2) PROTOCOL: ECLIPSE — A rival Shadow Syndicate is offering ₵10,000 for the sovereign override key. You become the unseen master of the neural grid.\n\nChoose your final contract wisely.\n\n— GHOST",
+    "isBroadcast": true,
+    "broadcastLines": [
+      "MAINFRAME ALPHA BREACHED // ROOT REGISTRY EXPOSED",
+      "DECISION MATRIX ARMED: TWO FINAL CONTRACTS AVAILABLE",
+      "\"PROTOCOL SUNLIGHT: Expose NEXARA to the world and kill Project LAZARUS forever.\"",
+      "\"PROTOCOL ECLIPSE: Seize the override key and rule the grid from the dark.\"",
+      "\"Open CONTRACTS and choose your legacy.\""
+    ],
+    "tags": ["FINALE", "CHOICE", "PRIORITY"],
+    "triggerCondition": "ON_MISSION_COMPLETE",
+    "triggerRefId": "m11-lazarus-core"
+  }
+]
